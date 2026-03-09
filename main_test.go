@@ -52,6 +52,13 @@ func TestMerge(t *testing.T) {
 			expectedResult: []int{-10, -1, 0, 1, 2, 4, 6, 10},
 		},
 		{
+			name:           "third empty",
+			collection1:    []int{10, 6, 2, 1},
+			collection2:    []int{-5, 0, 2, 7},
+			collection3:    []int{},
+			expectedResult: []int{-5, 0, 1, 2, 2, 6, 7, 10},
+		},
+		{
 			name:           "len not equal",
 			collection1:    []int{10, 1},
 			collection2:    []int{1, 4, 7},

@@ -19,20 +19,57 @@ func merge(collection_1 []int, collection_2 []int, collection_3 []int) []int {
 	idx2, idx3 := 0, 0
 	lastIdx2, lastIdx3 := len(collection_2)-1, len(collection_3)-1
 
-	prevMinVal := 0
+	minVal := 0
 
 	// init value
 	val1, val2, val3 := 0, 0, 0
 
 	// flag to check each collection is processed done to last index yet?
-	isDoneProcessedCol1 := idx1 < lastIdx1
-	isDoneProcessedCol2 := idx2 > lastIdx2
-	isDoneProcessedCol3 := idx3 > lastIdx3
+	isDoneProcessedCol1, isDoneProcessedCol2, isDoneProcessedCol3 := false, false, false
+
+	// get min value of each collection
+	// if cannot get the min value, will set that collection was done
+	if idx1 >= lastIdx1 {
+		val1 = collection_1[idx1]
+	} else {
+		isDoneProcessedCol1 = true
+	}
+	if idx2 <= lastIdx2 {
+		val2 = collection_2[idx2]
+	} else {
+		isDoneProcessedCol2 = true
+	}
+	if idx3 <= lastIdx3 {
+		val3 = collection_3[idx3]
+	} else {
+		isDoneProcessedCol3 = true
+	}
 
 	// loop until process all collection
 	for !isDoneProcessedCol1 || !isDoneProcessedCol2 || !isDoneProcessedCol3 {
 
-		// get value of each collection
+		// check in each condition to find the minimum value from 3 collections if collection is not done process
+		// by checking with other currect value.
+		// if found that is minimum value, will increase idx pointer to the next position
+		if !isDoneProcessedCol1 && (isDoneProcessedCol2 || val1 <= val2) && (isDoneProcessedCol3 || val1 <= val3) {
+			// collection 1 not done process and value 1 is minimum
+			minVal = val1
+			idx1 -= 1
+		} else if !isDoneProcessedCol2 && (isDoneProcessedCol3 || val2 <= val3) && (isDoneProcessedCol1 || val2 <= val1) {
+			// collection 2 not done process and value 2 is minimum
+			minVal = val2
+			idx2 += 1
+		} else if !isDoneProcessedCol3 && (isDoneProcessedCol2 || val3 <= val2) && (isDoneProcessedCol1 || val3 <= val1) {
+			// collection 3 not done process and value 3 is minimum
+			minVal = val3
+			idx3 += 1
+		}
+
+		// add value into result
+		result = append(result, minVal)
+
+		// re-calculate the min value for next index
+		// if cannot get the min value, will set that collection was done
 		if idx1 >= lastIdx1 {
 			val1 = collection_1[idx1]
 		} else {
@@ -48,21 +85,6 @@ func merge(collection_1 []int, collection_2 []int, collection_3 []int) []int {
 		} else {
 			isDoneProcessedCol3 = true
 		}
-
-		// get minimun value from the first idx of each
-		if !isDoneProcessedCol1 && (isDoneProcessedCol2 || val1 <= val2) && (isDoneProcessedCol3 || val1 <= val3) {
-			prevMinVal = val1
-			idx1 -= 1
-		} else if !isDoneProcessedCol2 && (isDoneProcessedCol3 || val2 <= val3) && (isDoneProcessedCol1 || val2 <= val1) {
-			prevMinVal = val2
-			idx2 += 1
-		} else if !isDoneProcessedCol3 && (isDoneProcessedCol2 || val3 <= val2) && (isDoneProcessedCol1 || val3 <= val1) {
-			prevMinVal = val3
-			idx3 += 1
-		}
-
-		result = append(result, prevMinVal)
-		fmt.Println(idx1, isDoneProcessedCol1, idx2, isDoneProcessedCol2, idx3, isDoneProcessedCol3, result)
 	}
 
 	return result
